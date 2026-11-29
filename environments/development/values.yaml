@@ -1,3 +1,4 @@
+
 # Development Environment Configuration
 
 app:
@@ -10,9 +11,10 @@ environment: Development
 domain: unideal-dev.group-6-m7011e-ltu.se
 email: jonmuh-3@student.se
 
+# React Frontend
 image:
   repository: ghcr.io/unidealltu/unideal-frontend
-  tag: "v1"
+  tag: "sha-94bd745c2ac495ef5597e24b797b3ceca1baa857"
   pullPolicy: IfNotPresent
 
 ingress:
