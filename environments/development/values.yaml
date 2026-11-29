@@ -39,3 +39,8 @@ listings:
     repository: ghcr.io/unidealltu/unideal-listings-service
     tag: latest
     pullPolicy: Always
+
+  uploads:
+    enabled: true
+    storageClass: local-path
+    size: 2Gi

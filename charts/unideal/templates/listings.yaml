@@ -1,6 +1,25 @@
 
 {{- if .Values.listings.enabled }}
+{{- $uploads := .Values.listings.uploads | default dict }}
 
+{{- if $uploads.enabled }}
+# Persistent storage for uploaded images
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: {{ .Release.Name }}-listings-uploads
+spec:
+  accessModes:
+    - ReadWriteOnce
+  storageClassName: {{ $uploads.storageClass | quote }}
+  resources:
+    requests:
+      storage: {{ $uploads.size | quote }}
+
+---
+{{- end }}
+
+# FastAPI Listings Deployment
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -8,6 +27,11 @@ metadata:
 
 spec:
   replicas: {{ .Values.listings.replicaCount }}
+
+  {{- if $uploads.enabled }}
+  strategy:
+    type: Recreate
+  {{- end }}
 
   selector:
     matchLabels:
@@ -47,7 +71,22 @@ spec:
             initialDelaySeconds: 5
             periodSeconds: 10
 
+          {{- if $uploads.enabled }}
+          # Mount persistent image storage
+          volumeMounts:
+            - name: listing-images
+              mountPath: /app/uploads
+          {{- end }}
+
+      {{- if $uploads.enabled }}
+      volumes:
+        - name: listing-images
+          persistentVolumeClaim:
+            claimName: {{ .Release.Name }}-listings-uploads
+      {{- end }}
+
 ---
+# Internal FastAPI Service
 apiVersion: v1
 kind: Service
 metadata:

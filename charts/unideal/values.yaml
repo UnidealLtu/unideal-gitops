@@ -19,3 +19,8 @@ postgres:
 
 listings:
   enabled: false
+
+  uploads:
+    enabled: false
+    storageClass: local-path
+    size: 2Gi
