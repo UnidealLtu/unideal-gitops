@@ -1,0 +1,23 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: keycloak
+  annotations:
+    cert-manager.io/cluster-issuer: {{ .Values.certIssuer | quote }}
+spec:
+  ingressClassName: traefik
+  rules:
+  - host: {{ .Values.domain | quote }}
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: keycloak
+            port:
+              number: 8080
+  tls:
+  - hosts:
+    - {{ .Values.domain | quote }}
+    secretName: keycloak-tls

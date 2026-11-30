@@ -1,0 +1,38 @@
+# Keycloak for UniDeal
+#
+# Based on the course chart (m7011e/12-keycloak/keycloak-chart), with two changes:
+#   - No PostgreSQL of its own. Keycloak uses the existing unideal-dev-postgres,
+#     in a separate database called "keycloak".
+#   - No passwords in this file. The chart reads two Secrets that are created
+#     by hand in the keycloak namespace (never committed to Git):
+#       keycloak-db-secret     (username, password)
+#       keycloak-admin-secret  (username, password)
+
+replicas: 1
+image: quay.io/keycloak/keycloak:23.0
+
+# Existing PostgreSQL (created by charts/unideal in the unideal-dev namespace)
+database:
+  vendor: postgres
+  host: unideal-dev-postgres.unideal-dev.svc.cluster.local
+  port: 5432
+  name: keycloak
+
+# Names of the Secrets created by hand
+secrets:
+  database: keycloak-db-secret
+  admin: keycloak-admin-secret
+
+# Public address
+domain: keycloak.group-6-m7011e-ltu.se
+certIssuer: letsencrypt-staging   # Switch to letsencrypt-prod when everything works
+
+# start-dev rebuilds Keycloak on every start, which is CPU-heavy.
+# requests = reserved on the node, limits = the most it may use.
+resources:
+  limits:
+    cpu: "2"
+    memory: 1536Mi
+  requests:
+    cpu: 100m
+    memory: 256Mi
