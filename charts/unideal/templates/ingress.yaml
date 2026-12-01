@@ -1,114 +1,47 @@
-{{- if .Values.listings.enabled }}
-{{- $uploads := .Values.listings.uploads | default dict }}
-
-# Persistent storage for uploaded images
-{{- if $uploads.enabled }}
-apiVersion: v1
-kind: PersistentVolumeClaim
+{{- if .Values.ingress.enabled }}
+apiVersion: networking.k8s.io/v1
+kind: Ingress
 metadata:
-  name: {{ .Release.Name }}-listings-uploads
+  name: {{ .Release.Name }}
+  annotations:
+    cert-manager.io/cluster-issuer: {{ .Values.ingress.certIssuer | quote }}
+
 spec:
-  accessModes:
-    - ReadWriteOnce
-  storageClassName: {{ $uploads.storageClass | quote }}
-  resources:
-    requests:
-      storage: {{ $uploads.size | quote }}
----
-{{- end }}
+  ingressClassName: traefik
 
-# FastAPI Deployment
-apiVersion: apps/v1
-kind: Deployment
-metadata:
-  name: {{ .Release.Name }}-listings
-spec:
-  replicas: {{ .Values.listings.replicaCount }}
+  tls:
+    - hosts:
+        - {{ .Values.domain | quote }}
+      secretName: {{ .Release.Name }}-tls
 
-  strategy:
-    type: Recreate
+  rules:
+    - host: {{ .Values.domain | quote }}
+      http:
+        paths:
+          # FastAPI
+          - path: /api
+            pathType: Prefix
+            backend:
+              service:
+                name: {{ .Release.Name }}-listings
+                port:
+                  number: 8000
 
-  selector:
-    matchLabels:
-      app: {{ .Release.Name }}-listings
+          # Uploaded images
+          - path: /uploads
+            pathType: Prefix
+            backend:
+              service:
+                name: {{ .Release.Name }}-listings
+                port:
+                  number: 8000
 
-  template:
-    metadata:
-      labels:
-        app: {{ .Release.Name }}-listings
-
-    spec:
-      containers:
-        - name: listings
-          image: "{{ .Values.listings.image.repository }}:{{ .Values.listings.image.tag }}"
-          imagePullPolicy: {{ .Values.listings.image.pullPolicy }}
-
-          ports:
-            - containerPort: 8000
-
-          env:
-            # PostgreSQL connection
-            - name: POSTGRES_HOST
-              value: "{{ .Release.Name }}-postgres"
-
-            - name: POSTGRES_PORT
-              value: "5432"
-
-            - name: POSTGRES_PASSWORD
-              valueFrom:
-                secretKeyRef:
-                  name: {{ .Values.postgres.secretName }}
-                  key: password
-
-            # Keycloak JWT authentication
-            - name: KEYCLOAK_ISSUER
-              value: "https://keycloak.group-6-m7011e-ltu.se/realms/unideal"
-
-            - name: KEYCLOAK_JWKS_URL
-              value: "http://keycloak.keycloak.svc.cluster.local:8080/realms/unideal/protocol/openid-connect/certs"
-
-            - name: KEYCLOAK_AUDIENCE
-              value: "unideal-listings"
-
-            - name: KEYCLOAK_ALLOWED_CLIENT
-              value: "unideal-frontend"
-
-          readinessProbe:
-            httpGet:
-              path: /api/listings
-              port: 8000
-            initialDelaySeconds: 5
-            periodSeconds: 10
-
-          {{- if $uploads.enabled }}
-          volumeMounts:
-            - name: listings-uploads
-              mountPath: /app/uploads
-          {{- end }}
-
-      {{- if $uploads.enabled }}
-      volumes:
-        - name: listings-uploads
-          persistentVolumeClaim:
-            claimName: {{ .Release.Name }}-listings-uploads
-      {{- end }}
-
----
-
-# FastAPI Service
-apiVersion: v1
-kind: Service
-metadata:
-  name: {{ .Release.Name }}-listings
-spec:
-  type: ClusterIP
-
-  selector:
-    app: {{ .Release.Name }}-listings
-
-  ports:
-    - name: http
-      port: 8000
-      targetPort: 8000
-
+          # React
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: {{ .Release.Name }}
+                port:
+                  number: 80
 {{- end }}
