@@ -64,6 +64,18 @@ spec:
                   name: {{ .Values.postgres.secretName }}
                   key: password
 
+                        - name: KEYCLOAK_ISSUER
+              value: "https://keycloak.group-6-m7011e-ltu.se/realms/unideal"
+
+            - name: KEYCLOAK_JWKS_URL
+              value: "http://keycloak.keycloak.svc.cluster.local:8080/realms/unideal/protocol/openid-connect/certs"
+
+            - name: KEYCLOAK_AUDIENCE
+              value: "unideal-listings"
+
+            - name: KEYCLOAK_ALLOWED_CLIENT
+              value: "unideal-frontend"
+
           readinessProbe:
             httpGet:
               path: /api/listings
