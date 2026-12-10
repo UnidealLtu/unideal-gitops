@@ -1,0 +1,87 @@
+{{- if .Values.profile.enabled }}
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Release.Name }}-profile
+
+spec:
+  replicas: {{ .Values.profile.replicaCount }}
+
+  selector:
+    matchLabels:
+      app: {{ .Release.Name }}-profile
+
+  template:
+    metadata:
+      labels:
+        app: {{ .Release.Name }}-profile
+
+    spec:
+      containers:
+        - name: profile
+          image: "{{ .Values.profile.image.repository }}:{{ required "Set profile.image.tag" .Values.profile.image.tag }}"
+          imagePullPolicy: {{ .Values.profile.image.pullPolicy }}
+
+          ports:
+            - containerPort: 8000
+
+
+          env:
+            # PostgreSQL connection
+            - name: POSTGRES_HOST
+              value: "{{ .Release.Name }}-postgres"
+
+            - name: POSTGRES_PORT
+              value: "5432"
+
+            - name: POSTGRES_USER
+              value: "unideal_dev"
+
+            - name: POSTGRES_DB
+              value: "unideal_listings"
+
+            - name: POSTGRES_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Values.postgres.secretName }}
+                  key: password
+
+            # Keycloak authentication
+            - name: KEYCLOAK_ISSUER
+              value: "https://keycloak.group-6-m7011e-ltu.se/realms/unideal"
+
+            - name: KEYCLOAK_JWKS_URL
+              value: "http://keycloak.keycloak.svc.cluster.local:8080/realms/unideal/protocol/openid-connect/certs"
+
+            - name: KEYCLOAK_AUDIENCE
+              value: "unideal-profile"
+
+            - name: KEYCLOAK_ALLOWED_CLIENT
+              value: "unideal-frontend"
+
+
+          readinessProbe:
+            httpGet:
+              path: /openapi.json
+              port: 8000
+            initialDelaySeconds: 5
+            periodSeconds: 10
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ .Release.Name }}-profile
+
+spec:
+  type: ClusterIP
+
+  selector:
+    app: {{ .Release.Name }}-profile
+
+  ports:
+    - name: http
+      port: 8000
+      targetPort: 8000
+
+{{- end }}

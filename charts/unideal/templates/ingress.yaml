@@ -18,7 +18,18 @@ spec:
     - host: {{ .Values.domain | quote }}
       http:
         paths:
-          # FastAPI
+          # Profile Service
+          {{- if .Values.profile.enabled }}
+          - path: /api/profile
+            pathType: Prefix
+            backend:
+              service:
+                name: {{ .Release.Name }}-profile
+                port:
+                  number: 8000
+          {{- end }}
+
+          # Listings Service
           - path: /api
             pathType: Prefix
             backend:
@@ -27,7 +38,7 @@ spec:
                 port:
                   number: 8000
 
-          # Uploaded images
+          # Uploaded listing images
           - path: /uploads
             pathType: Prefix
             backend:
@@ -36,7 +47,7 @@ spec:
                 port:
                   number: 8000
 
-          # React
+          # React Frontend
           - path: /
             pathType: Prefix
             backend:
