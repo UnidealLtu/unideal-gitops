@@ -14,7 +14,7 @@ email: jonmuh-3@student.se
 # React Frontend
 image:
   repository: ghcr.io/unidealltu/unideal-frontend
-  tag: "sha-c9eeb9e3fed369e72c2a341c2beeaad35f30dcbd"
+  tag: "sha-ed55d28cd0b4c00f2e637338f5d4d37c6097fd1d"
   pullPolicy: IfNotPresent
 
 ingress:
@@ -39,7 +39,7 @@ listings:
 
   image:
     repository: ghcr.io/unidealltu/unideal-listings-service
-    tag: "sha-824f1db37b44be7c878c700da9194eef796ed680"
+    tag: "sha-ed55d28cd0b4c00f2e637338f5d4d37c6097fd1d"
     pullPolicy: Always
 
   uploads:
