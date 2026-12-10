@@ -39,7 +39,7 @@ listings:
 
   image:
     repository: ghcr.io/unidealltu/unideal-listings-service
-    tag: latest
+    tag: "sha-824f1db37b44be7c878c700da9194eef796ed680"
     pullPolicy: Always
 
   uploads:
