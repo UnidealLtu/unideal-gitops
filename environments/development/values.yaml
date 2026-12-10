@@ -14,7 +14,7 @@ email: jonmuh-3@student.se
 # React Frontend
 image:
   repository: ghcr.io/unidealltu/unideal-frontend
-  tag: "sha-730b987346f11c4c5dca056cffaebe0fbfe56f25"
+  tag: latest
   pullPolicy: IfNotPresent
 
 ingress:
