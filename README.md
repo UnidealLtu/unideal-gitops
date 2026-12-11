@@ -9,7 +9,6 @@ All three environments run in the same K3s cluster, with a separate Kubernetes n
 | Environment | Namespace | Argo CD application | Sync |
 | --- | --- | --- | --- |
 | Development | `unideal-dev` | `unideal-dev` | Automatic |
-| Staging | `unideal-staging` | `unideal-staging` | Manual |
 | Production | `unideal-prod` | `unideal-prod` | Manual |
 
 Each environment has its own values file in `environments/`.
@@ -20,7 +19,6 @@ Each environment has its own values file in `environments/`.
 Unideal-gitops/
 ├── argocd/
 │   ├── unideal-dev.yaml
-│   ├── unideal-staging.yaml
 │   └── unideal-prod.yaml
 ├── charts/
 │   └── unideal/
@@ -32,7 +30,6 @@ Unideal-gitops/
 │           └── service.yaml
 ├── environments/
 │   ├── development/values.yaml
-│   ├── staging/values.yaml
 │   └── production/values.yaml
 └── README.md
 ```

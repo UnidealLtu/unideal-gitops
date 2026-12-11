@@ -1,4 +1,3 @@
-
 {{- if .Values.listings.enabled }}
 {{- $uploads := .Values.listings.uploads | default dict }}
 
@@ -27,6 +26,7 @@ metadata:
 
 spec:
   replicas: {{ .Values.listings.replicaCount }}
+  revisionHistoryLimit: 3 
 
   {{- if $uploads.enabled }}
   strategy:

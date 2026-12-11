@@ -13,7 +13,3 @@ Traefik uses these certificates to provide HTTPS and encrypt communication betwe
 Cert-manager monitors the validity of the certificates and automatically requests new certificates before they expire. The renewed certificates are stored in the corresponding Kubernetes TLS Secrets, which are used by Traefik.
 
 This reduces the need for manual certificate management and helps maintain secure HTTPS communication.
-
-## Staging and Production
-
-The development and staging environments are configured to use the Let’s Encrypt staging issuer for testing. The production environment is configured to use the production issuer, which provides certificates trusted by web browsers.
