@@ -53,7 +53,7 @@ profile:
 
   image:
     repository: ghcr.io/unidealltu/unideal-profile-service
-    tag: "sha-e12f209da68266331f0f868b01ca1f36b865f82f"
+    tag: "sha-199125ecc069688f4c64115e7118fb8c0d62e9ad"
     pullPolicy: IfNotPresent
 
 rabbitmq:
