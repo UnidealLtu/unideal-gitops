@@ -6,19 +6,49 @@ app:
 replicaCount: 1
 
 environment: Production
-message: "Welcome to UniDeal Production!"
 
 domain: unideal-prod.group-6-m7011e-ltu.se
 email: jonmuh-3@student.se
 
+# React Frontend
 image:
-  repository: nginx
-  tag: alpine
+  repository: ghcr.io/unidealltu/unideal-frontend
+  tag: "sha-e12f209da68266331f0f868b01ca1f36b865f82f"
   pullPolicy: IfNotPresent
-
-placeholder:
-  enabled: true
 
 ingress:
   enabled: true
   certIssuer: letsencrypt-prod
+
+# PostgreSQL database
+postgres:
+  enabled: true
+  image: postgres:17-alpine
+  database: unideal_listings
+  user: unideal_prod
+  secretName: unideal-prod-postgres
+  storageClass: local-path
+  storage: 1Gi
+  appArmorUnconfined: true
+
+# FastAPI Listings Service
+listings:
+  enabled: true
+  replicaCount: 1
+  image:
+    repository: ghcr.io/unidealltu/unideal-listings-service
+    tag: "sha-e12f209da68266331f0f868b01ca1f36b865f82f"
+    pullPolicy: IfNotPresent
+  uploads:
+    enabled: true
+    storageClass: local-path
+    size: 2Gi
+
+# Profile Service
+profile:
+  enabled: true
+  replicaCount: 1
+  image:
+    repository: ghcr.io/unidealltu/unideal-profile-service
+    tag: "sha-e12f209da68266331f0f868b01ca1f36b865f82f"
+    pullPolicy: IfNotPresent
