@@ -61,6 +61,8 @@ spec:
             runAsNonRoot: true
             runAsUser: 999
             runAsGroup: 999
+            appArmorProfile:
+              type: Unconfined
 
           env:
             - name: POD_NAME
