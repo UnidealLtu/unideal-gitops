@@ -36,10 +36,10 @@ spec:
               value: "5432"
 
             - name: POSTGRES_USER
-              value: "unideal_dev"
+              value: {{ .Values.postgres.user | quote }}
 
             - name: POSTGRES_DB
-              value: "unideal_listings"
+              value: {{ .Values.postgres.database | quote }}
 
             - name: POSTGRES_PASSWORD
               valueFrom:

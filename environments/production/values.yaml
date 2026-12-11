@@ -37,7 +37,7 @@ listings:
   replicaCount: 1
   image:
     repository: ghcr.io/unidealltu/unideal-listings-service
-    tag: "sha-e12f209da68266331f0f868b01ca1f36b865f82f"
+    tag: "sha-38adb1fa5232f9dc4c4e7c0d817eca6e20b8288e"
     pullPolicy: IfNotPresent
   uploads:
     enabled: true
