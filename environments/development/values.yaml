@@ -58,3 +58,6 @@ profile:
 
 rabbitmq:
   enabled: true
+
+profileWorker:
+  enabled: true
