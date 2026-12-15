@@ -1,0 +1,75 @@
+{{- if .Values.profileWorker.enabled }}
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ .Release.Name }}-profile-worker
+
+spec:
+  replicas: 1
+
+  selector:
+    matchLabels:
+      app: {{ .Release.Name }}-profile-worker
+
+  template:
+    metadata:
+      labels:
+        app: {{ .Release.Name }}-profile-worker
+
+    spec:
+      containers:
+        - name: profile-worker
+          image: "{{ .Values.profile.image.repository }}:{{ required "Set profile.image.tag" .Values.profile.image.tag }}"
+          imagePullPolicy: {{ .Values.profile.image.pullPolicy }}
+
+          command:
+            - python
+            - consumer.py
+
+          env:
+            # PostgreSQL
+            - name: POSTGRES_HOST
+              value: "{{ .Release.Name }}-postgres"
+
+            - name: POSTGRES_PORT
+              value: "5432"
+
+            - name: POSTGRES_USER
+              value: {{ .Values.postgres.user | quote }}
+
+            - name: POSTGRES_DB
+              value: {{ .Values.postgres.database | quote }}
+
+            - name: POSTGRES_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Values.postgres.secretName }}
+                  key: password
+
+            # RabbitMQ
+            - name: RABBITMQ_HOST
+              value: "{{ .Release.Name }}-rabbitmq"
+
+            - name: RABBITMQ_PORT
+              value: "5672"
+
+            - name: RABBITMQ_USER
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Release.Name }}-rabbitmq
+                  key: username
+
+            - name: RABBITMQ_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: {{ .Release.Name }}-rabbitmq
+                  key: password
+
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              cpu: 250m
+              memory: 256Mi
+{{- end }}
