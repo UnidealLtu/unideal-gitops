@@ -38,7 +38,7 @@ listings:
 
   image:
     repository: ghcr.io/unidealltu/unideal-listings-service
-    tag: "sha-795213b09119d35f41e13880fb0b676bc7341a19"
+    tag: "sha-ffc9fcff1dfbb84f3a1e22b1ea6507206b233af4"
     pullPolicy: Always
 
   uploads:
