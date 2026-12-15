@@ -28,7 +28,7 @@ listings:
 rabbitmq:
   enabled: false
   image: rabbitmq:4.4.1-management
-  storage: 1Gic
+  storage: 1Gi
 
 profileWorker:
   enabled: true
