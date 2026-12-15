@@ -1,0 +1,38 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: monitoring
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://prometheus-community.github.io/helm-charts
+    chart: kube-prometheus-stack
+    targetRevision: "96.2.1" 
+    helm:
+      releaseName: monitoring
+      valuesObject:
+        #Stäng av för att slippa falska larm
+        kubeControllerManager: { enabled: false }
+        kubeScheduler: { enabled: false }
+        kubeProxy: { enabled: false }
+        kubeEtcd: { enabled: false }
+        alertmanager: {enabled: false}
+        prometheus:
+          prometheusSpec:
+            retention: 7d
+            resources:
+              requests: { memory: 512Mi }
+              limits: { memory: 1Gi }
+            #Hitta ServiceMonitors i alla namespaces
+            serviceMonitorSelectorNilUsesHelmValues: false
+            podMonitorSelectorNilUsesHelmValues: false
+            #Låter k6 skicka resultat hit senare
+            enableRemoteWriteReceiver: true
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: monitoring
+  syncPolicy:
+    syncOptions:
+      - CreateNamespace=true
+      - ServerSideApply=true   #Krävs, paketets CRD:er är för stora annars
