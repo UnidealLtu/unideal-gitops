@@ -5,34 +5,77 @@ metadata:
   namespace: argocd
 spec:
   project: default
+
   source:
     repoURL: https://prometheus-community.github.io/helm-charts
     chart: kube-prometheus-stack
-    targetRevision: "96.2.1" 
+    targetRevision: 93.4.0
+
     helm:
       releaseName: monitoring
       valuesObject:
-        #Stäng av för att slippa falska larm
-        kubeControllerManager: { enabled: false }
-        kubeScheduler: { enabled: false }
-        kubeProxy: { enabled: false }
-        kubeEtcd: { enabled: false }
-        alertmanager: {enabled: false}
+        grafana:
+          enabled: true
+          service:
+            type: ClusterIP
+          persistence:
+            enabled: false
+          resources:
+            requests:
+              cpu: 50m
+              memory: 128Mi
+            limits:
+              cpu: 300m
+              memory: 384Mi
+
         prometheus:
           prometheusSpec:
-            retention: 7d
+            retention: 24h
+            retentionSize: 1GB
+            replicas: 1
             resources:
-              requests: { memory: 512Mi }
-              limits: { memory: 1Gi }
-            #Hitta ServiceMonitors i alla namespaces
-            serviceMonitorSelectorNilUsesHelmValues: false
-            podMonitorSelectorNilUsesHelmValues: false
-            #Låter k6 skicka resultat hit senare
-            enableRemoteWriteReceiver: true
+              requests:
+                cpu: 100m
+                memory: 256Mi
+              limits:
+                cpu: 500m
+                memory: 768Mi
+            storageSpec:
+              emptyDir:
+                sizeLimit: 2Gi
+
+        prometheusOperator:
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              cpu: 200m
+              memory: 256Mi
+
+        alertmanager:
+          enabled: false
+
+        kubeEtcd:
+          enabled: false
+        kubeScheduler:
+          enabled: false
+        kubeControllerManager:
+          enabled: false
+        kubeProxy:
+          enabled: false
+
+        defaultRules:
+          create: false
+
   destination:
     server: https://kubernetes.default.svc
     namespace: monitoring
+
   syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
     syncOptions:
       - CreateNamespace=true
-      - ServerSideApply=true   #Krävs, paketets CRD:er är för stora annars
+      - ServerSideApply=true
