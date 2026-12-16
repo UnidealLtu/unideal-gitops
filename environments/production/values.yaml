@@ -34,7 +34,7 @@ postgres:
 # FastAPI Listings Service
 listings:
   enabled: true
-  replicaCount: 1
+  replicaCount: 3
   image:
     repository: ghcr.io/unidealltu/unideal-listings-service
     tag: "sha-1d6b95b99249f74e4980ee908b461652857ddb6e"
