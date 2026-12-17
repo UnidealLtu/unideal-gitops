@@ -1,0 +1,86 @@
+direction: right
+
+github: GitHub {
+  label: GitHub\nSource Code and GitOps
+  width: 200
+}
+
+actions: GitHub Actions {
+  width: 180
+}
+
+ghcr: GHCR {
+  label: GitHub Container Registry
+  width: 190
+}
+
+vm: Ubuntu Virtual Machine {
+  style.stroke-dash: 4
+  style.fill: transparent
+
+  k3s: K3s Kubernetes Cluster {
+    style.stroke-dash: 4
+    style.fill: transparent
+
+    traefik: Traefik Ingress
+
+    argocd: Argo CD {
+      label: Argo CD\nGitOps Controller
+    }
+
+    dev: unideal-dev {
+      style.stroke-dash: 4
+      style.fill: transparent
+
+      frontend: React Frontend
+      listings: Listings Service
+      profile: Profile Service
+      worker: Profile Worker
+      rabbitmq: RabbitMQ {
+        shape: queue
+      }
+      postgres: PostgreSQL {
+        shape: cylinder
+      }
+    }
+
+    prod: unideal-prod {
+      style.stroke-dash: 4
+      style.fill: transparent
+
+      frontend: React Frontend
+      listings: Listings Service
+      profile: Profile Service
+      worker: Profile Worker
+      rabbitmq: RabbitMQ {
+        shape: queue
+      }
+      postgres: PostgreSQL {
+        shape: cylinder
+      }
+    }
+
+    keycloak: Keycloak
+  }
+}
+
+user: Web Browser {
+  shape: person
+}
+
+github -> actions: Trigger build
+actions -> ghcr: Push Docker images
+
+github -> vm.k3s.argocd: GitOps configuration
+
+vm.k3s.argocd -> vm.k3s.dev: Helm sync
+vm.k3s.argocd -> vm.k3s.prod: Helm sync
+
+ghcr -> vm.k3s.dev: Pull images
+ghcr -> vm.k3s.prod: Pull images
+
+user -> vm.k3s.traefik: HTTPS
+
+vm.k3s.traefik -> vm.k3s.dev.frontend: Development
+vm.k3s.traefik -> vm.k3s.prod.frontend: Production
+vm.k3s.traefik -> vm.k3s.keycloak: Authentication
