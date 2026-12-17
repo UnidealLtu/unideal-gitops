@@ -4,6 +4,8 @@ metadata:
   name: keycloak
   annotations:
     cert-manager.io/cluster-issuer: {{ .Values.certIssuer | quote }}
+        traefik.ingress.kubernetes.io/router.middlewares: {{ .Release.Namespace }}-redirect-https@kubernetescrd
+        
 spec:
   ingressClassName: traefik
   rules:
