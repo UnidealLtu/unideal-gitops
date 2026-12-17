@@ -1,4 +1,4 @@
-# UniDeal – Architecture Documentation
+# UniDeal - Architecture Documentation
 
 ## 1. Architecture Overview
 
@@ -10,7 +10,7 @@ The system runs on Kubernetes (K3s) and uses GitHub Actions, GHCR, Helm, and Arg
 
 The architecture is documented using the C4 model and D2 diagrams.
 
-## 2. C1 – System Context Diagram
+## 2. C1 - System Context Diagram
 
 ![UniDeal System Context](diagrams/context.svg)
 
@@ -18,7 +18,7 @@ The System Context Diagram shows how users interact with UniDeal and its authent
 
 Users access UniDeal through a web browser. Keycloak handles authentication using OpenID Connect.
 
-## 3. C2 – Container Diagram
+## 3. C2 - Container Diagram
 
 ![UniDeal Container Diagram](diagrams/containers.svg)
 
@@ -38,7 +38,7 @@ The frontend communicates with the backend services using REST APIs. Both backen
 
 RabbitMQ enables asynchronous communication between the Listings Service and Profile Worker.
 
-## 4. C3 – Component Diagram
+## 4. C3 - Component Diagram
 
 ![Listings Service Component Diagram](diagrams/components.svg)
 
