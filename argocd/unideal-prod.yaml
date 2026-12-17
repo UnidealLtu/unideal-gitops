@@ -6,7 +6,7 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: https://github.com/Unideal/Unideal-gitops.git
+    repoURL: https://github.com/UnidealLtu/Unideal-gitops.git
     targetRevision: main
     path: charts/unideal
     helm:
