@@ -1,0 +1,61 @@
+direction: right
+
+user: UniDeal User {
+  shape: person
+}
+
+unideal: UniDeal Application {
+  style.stroke-dash: 4
+  style.fill: transparent
+  direction: right
+
+  frontend: React Frontend {
+    width: 190
+    height: 85
+  }
+
+  listings: Listings Service {
+    width: 190
+    height: 85
+  }
+
+  profile: Profile Service {
+    width: 190
+    height: 85
+  }
+
+  rabbitmq: RabbitMQ {
+    shape: queue
+    width: 190
+    height: 85
+  }
+
+  worker: Profile Worker {
+    width: 190
+    height: 85
+  }
+
+  postgres: PostgreSQL {
+    shape: cylinder
+    width: 190
+    height: 85
+  }
+
+  frontend -> listings: REST API
+  frontend -> profile: REST API
+
+  listings -> postgres: SQL
+  profile -> postgres: SQL
+
+  listings -> rabbitmq: listing.deleted
+  rabbitmq -> worker: Event
+  worker -> postgres: Remove favorites
+}
+
+keycloak: Keycloak {
+  width: 190
+  height: 85
+}
+
+user -> unideal.frontend: Uses application
+unideal.frontend -> keycloak: OIDC

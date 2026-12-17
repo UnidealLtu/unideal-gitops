@@ -1,0 +1,25 @@
+direction: right
+
+deletion: Listing Deletion Event Flow {
+  shape: sequence_diagram
+
+  user: User
+  frontend: React Frontend
+  listings: Listings Service
+  database: PostgreSQL
+  rabbitmq: RabbitMQ
+  worker: Profile Worker
+
+  user -> frontend: Delete listing
+  frontend -> listings: DELETE listing request
+  listings -> database: Delete listing
+  database -> listings: Deletion confirmed
+
+  listings -> rabbitmq: Publish listing.deleted
+  listings -> frontend: HTTP response
+
+  rabbitmq -> worker: Deliver listing.deleted
+  worker -> database: Remove related favorites
+  database -> worker: Favorites removed
+  worker -> rabbitmq: Acknowledge event
+}

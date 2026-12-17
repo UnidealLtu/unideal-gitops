@@ -1,0 +1,59 @@
+direction: right
+
+frontend: React Frontend {
+  width: 180
+  height: 85
+}
+
+listings: Listings Service {
+  style.stroke-dash: 4
+  style.fill: transparent
+  direction: right
+
+  api: FastAPI Endpoints {
+    width: 180
+    height: 85
+  }
+
+  auth: JWT Validation {
+    width: 180
+    height: 85
+  }
+
+  logic: Listing Logic {
+    width: 180
+    height: 85
+  }
+
+  db_access: Database Access {
+    width: 180
+    height: 85
+  }
+
+  publisher: Event Publisher {
+    width: 180
+    height: 85
+  }
+
+  api -> auth: Validate token
+  auth -> logic: Authorized request
+
+  logic -> db_access: Read / write listings
+  logic -> publisher: Listing deleted
+}
+
+postgres: PostgreSQL {
+  shape: cylinder
+  width: 180
+  height: 85
+}
+
+rabbitmq: RabbitMQ {
+  shape: queue
+  width: 180
+  height: 85
+}
+
+frontend -> listings.api: REST API
+listings.db_access -> postgres: SQL
+listings.publisher -> rabbitmq: listing.deleted

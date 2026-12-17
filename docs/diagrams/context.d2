@@ -1,0 +1,27 @@
+direction: right
+
+user: UniDeal User {
+  shape: person
+  width: 180
+  height: 100
+}
+
+unideal: UniDeal Platform {
+  width: 240
+  height: 120
+  style.fill: "#DCEAF7"
+  style.stroke: "#366A99"
+  style.stroke-width: 2
+}
+
+keycloak: Keycloak {
+  width: 200
+  height: 100
+  style.stroke-dash: 4
+}
+
+user -> unideal: "Browse, publish and manage listings"
+
+unideal -> keycloak: "Authenticate users via OpenID Connect"
+
+keycloak -> unideal: "Identity and authentication tokens"
