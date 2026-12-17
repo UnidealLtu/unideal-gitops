@@ -1,4 +1,3 @@
-
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 
@@ -10,7 +9,7 @@ spec:
   project: default
 
   source:
-    repoURL: https://github.com/Unideal/Unideal-gitops.git
+    repoURL: https://github.com/UnidealLtu/Unideal-gitops.git
     targetRevision: main
     path: charts/unideal
 
@@ -19,10 +18,6 @@ spec:
 
       valueFiles:
         - ../../environments/development/values.yaml
-
-      valuesObject:
-        app:
-          name: unideal
 
   destination:
     server: https://kubernetes.default.svc
