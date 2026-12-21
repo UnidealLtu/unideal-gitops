@@ -36,7 +36,7 @@ listings:
   replicaCount: 3
   image:
     repository: ghcr.io/unidealltu/unideal-listings-service
-    tag: "sha-868e70c520885204f88dd7ff148e93127497b4f0"
+    tag: "sha-5359fa181c9a598e0578c9ac8fef4ca94e578c88"
     pullPolicy: IfNotPresent
   uploads:
     enabled: true
@@ -49,7 +49,7 @@ profile:
   replicaCount: 1
   image:
     repository: ghcr.io/unidealltu/unideal-profile-service
-    tag: "sha-4b54035c36b28caf9713a09d547cc4a2e8e813ed"
+    tag: "sha-5359fa181c9a598e0578c9ac8fef4ca94e578c88"
     pullPolicy: IfNotPresent
 
 rabbitmq:
