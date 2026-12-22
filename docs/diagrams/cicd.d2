@@ -1,0 +1,62 @@
+direction: right
+
+developer: Developer {
+  shape: person
+}
+
+app: GitHub - unideal-app {
+  width: 190
+  height: 85
+}
+
+ci: GitHub Actions {
+  style.stroke-dash: 4
+  style.fill: transparent
+  direction: down
+
+  tests: Automated Tests
+  build: Docker Build
+
+  tests -> build: Tests passed
+}
+
+ghcr: GHCR {
+  label: Container Registry
+  width: 190
+  height: 85
+}
+
+update: Update Image Tag {
+  label: Manual image tag update
+  width: 190
+  height: 85
+}
+
+gitops: GitHub - unideal-gitops {
+  width: 190
+  height: 85
+}
+
+argocd: Argo CD {
+  width: 190
+  height: 85
+}
+
+cluster: K3s Kubernetes {
+  style.stroke-dash: 4
+  style.fill: transparent
+  direction: down
+
+  dev: unideal-dev
+  prod: unideal-prod
+}
+
+developer -> app: Git push
+app -> ci.tests: Trigger workflow
+ci.build -> ghcr: Push images
+ghcr -> update: Published image tag
+update -> gitops: Commit values change
+gitops -> argocd: Desired state
+argocd -> cluster.dev: Helm sync
+argocd -> cluster.prod: Helm sync
+ghcr -> cluster: Pull images
