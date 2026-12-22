@@ -1,0 +1,58 @@
+
+direction: right
+
+browser: User Browser {
+  shape: person
+}
+
+cluster: K3s Kubernetes Cluster {
+  style.stroke-dash: 4
+  style.fill: transparent
+  direction: right
+
+  ingress: Traefik Ingress {
+    label: Traefik Ingress\nTLS Termination
+    width: 190
+    height: 90
+  }
+
+  frontend: React Frontend {
+    width: 180
+    height: 85
+  }
+
+  keycloak: Keycloak {
+    label: Keycloak\nLogin and JWT
+    width: 180
+    height: 85
+  }
+
+  listings: Listings Service {
+    label: Listings Service\nJWT Validation
+    width: 180
+    height: 85
+  }
+
+  profile: Profile Service {
+    label: Profile Service\nJWT Validation
+    width: 180
+    height: 85
+  }
+
+  database: PostgreSQL {
+    shape: cylinder
+    width: 180
+    height: 85
+  }
+
+  ingress -> frontend: HTTP
+  ingress -> keycloak: Login requests
+  ingress -> listings: API requests with JWT
+  ingress -> profile: API requests with JWT
+
+  listings -> database: SQL
+  profile -> database: SQL
+}
+
+browser -> cluster.ingress: HTTPS / TLS
+
